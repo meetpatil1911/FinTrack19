@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FinTrack Design System — Deep Navy + Emerald */
+    --background: 210 20% 98%;
+    --foreground: 216 28% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 28% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 28% 17%;
+
+    --primary: 216 28% 17%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 215 16% 47%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 210 18% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* FinTrack extended tokens */
+    --emerald: 160 84% 39%;
+    --emerald-light: 160 84% 95%;
+    --navy: 216 28% 17%;
+    --navy-light: 216 28% 25%;
+
+    /* Chart colors */
+    --chart-1: 160 84% 39%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 39 95% 65%;
+    --chart-4: 330 81% 60%;
+    --chart-5: 262 83% 58%;
+
+    /* Warning / Info */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --sidebar-background: 216 28% 12%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 28% 20%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 216 28% 20%;
+    --sidebar-ring: 160 84% 39%;
+
+    /* Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.2;
+    --glass-shadow: 0 8px 32px 0 rgba(26, 35, 50, 0.08);
+  }
+
+  .dark {
+    --background: 216 28% 7%;
+    --foreground: 210 20% 95%;
+
+    --card: 216 28% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 216 28% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 28% 20%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 216 28% 15%;
+    --muted-foreground: 215 16% 60%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 216 28% 18%;
+    --input: 216 28% 18%;
+    --ring: 160 84% 39%;
+
+    --chart-1: 160 84% 45%;
+    --chart-2: 217 91% 65%;
+    --chart-3: 39 95% 70%;
+    --chart-4: 330 81% 65%;
+    --chart-5: 262 83% 63%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+    --success: 160 84% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --sidebar-background: 216 28% 7%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 28% 15%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 216 28% 15%;
+    --sidebar-ring: 160 84% 39%;
+
+    --glass-bg: 216 28% 12% / 0.7;
+    --glass-border: 0 0% 100% / 0.08;
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card-hover {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .glass-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(16, 185, 129, 0.1);
+  }
+
+  .gradient-emerald {
+    background: linear-gradient(135deg, hsl(160 84% 39%), hsl(160 84% 50%));
+  }
+
+  .gradient-navy {
+    background: linear-gradient(135deg, hsl(216 28% 12%), hsl(216 28% 22%));
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted)));
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(160 84% 39%), hsl(160 84% 55%));
+  }
+
+  /* Circular progress */
+  .circular-progress {
+    transform: rotate(-90deg);
+  }
+  .circular-progress circle {
+    transition: stroke-dashoffset 1s ease-in-out;
+  }
+
+  /* Number animation */
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-count-up {
+    animation: countUp 0.6s ease-out forwards;
+  }
+
+  /* Pulse glow for alerts */
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  }
+  .pulse-glow-destructive {
+    animation: pulseGlow 2s infinite;
+  }
+}
